@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Box Model Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 40px;
+    }
+
+    /* MARGIN */
+    .margin-box {
+      background-color: #fde8c8;
+      border: 2px dashed #f4a261;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* BORDER */
+    .border-box {
+      border: 8px solid #e76f51;
+      background-color: #fde8c8;
+    }
+
+    /* PADDING */
+    .padding-box {
+      background-color: #d4edda;
+      padding: 30px;
+    }
+
+    /* CONTENT */
+    .content-box {
+      background-color: #cce5ff;
+      border: 2px solid #3a86ff;
+      padding: 20px 30px;
+      text-align: center;
+    }
+
+    .content-box p {
+      font-size: 0.85rem;
+      color: #333;
+      margin-top: 4px;
+    }
+
+    .box-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .margin-box  > .box-label { color: #e07b39; }
+    .padding-box > .box-label { color: #2d6a4f; }
+    .content-box > .box-label { color: #1565c0; }
+
+    /* TABLE */
+    table {
+      margin-top: 40px;
+      width: 100%;
+      max-width: 600px;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    th {
+      background-color: #333;
+      color: white;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    td {
+      padding: 10px 16px;
+      font-size: 0.83rem;
+      border-bottom: 1px solid #eee;
+      color: #444;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Box Model Explorer</h1>
+  <p class="subtitle">CSS Box Model — Margin, Border, Padding, Content</p>
+
+  <div class="margin-box">
+    <div class="box-label">Margin — 30px</div>
+
+    <div class="border-box">
+      <div class="padding-box">
+        <div class="box-label">Padding — 30px</div>
+
+        <div class="content-box">
+          <div class="box-label">Content Area</div>
+          <p>width: 200px</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <table>
+    <tr>
+      <th>Layer</th>
+      <th>Value</th>
+      <th>Purpose</th>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#fde8c8;border:1px dashed #f4a261;"></span>Margin</td>
+      <td>30px</td>
+      <td>Space outside the border</td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#e76f51;"></span>Border</td>
+      <td>8px solid</td>
+      <td>Visible edge of the element</td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#d4edda;border:1px solid #aaa;"></span>Padding</td>
+      <td>30px</td>
+      <td>Space between border and content</td>
+    </tr>
+    <tr>
+      <td><span class="dot" style="background:#cce5ff;border:1px solid #3a86ff;"></span>Content</td>
+      <td>200px wide</td>
+      <td>Actual content area</td>
+    </tr>
+  </table>
+
+</body>
+</html>
